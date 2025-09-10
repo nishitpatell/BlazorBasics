@@ -1,0 +1,19 @@
+﻿<input type="button" class="btn btn-danger" style="width: 100px" @onclick="() => RemoveProduct(ProductID)" value="Delete" />
+
+
+@code {
+    [Parameter]
+    public int ProductID { get; set; }
+
+    [CascadingParameter(Name = "ListOfAllProducts")]
+    List<Product> productList { get; set; }
+
+    public void RemoveProduct(int Id)
+    {
+        var item = productList.FirstOrDefault(o => o.Id == Id);
+        if(item != null)
+        {
+            productList.Remove(item);
+        }
+    }
+}

@@ -1,0 +1,42 @@
+﻿@page "/LearnRouting"
+@page "/LearnRouting/{Param1}"
+@page "/Learnrouting/{Param1}/{Param2}"
+@page "/Learnrouting/catch-all/{*PageParameters}"
+@page "/learn"
+
+@inject NavigationManager _NavigationManager
+
+<h3>LeranRouting</h3>
+
+<p>Param1; @Param1</p>
+<p>Param2: @Param2</p>
+<p>Page Parameters: @PageParameters</p>
+
+<a href="LearnRouting?Param1=Learn&Param2=Blazor" class="btn btn-primary">Navigate to query parameter</a>
+<button class="btn btn-success" @onclick="LoadParameters">Load Parameters</button>
+<br />
+
+
+<div class="bg-info" style="height: 1000px"></div>
+<h2 id="targetElement">Main Title</h2>
+
+
+@code {
+    [Parameter]
+    public string Param1 { get; set; }
+
+    [Parameter]
+    public string Param2 { get; set; } = "";
+
+    [Parameter]
+    public string PageParameters { get; set; } = "";
+
+    public void LoadParameters()
+    {
+        var uri = new Uri(_NavigationManager.Uri);
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+        Param1 = query["Param1"];
+        Param2 = query["Param2"];
+        //_NavigationManager.Refresh(forceReload: true);
+    }
+}

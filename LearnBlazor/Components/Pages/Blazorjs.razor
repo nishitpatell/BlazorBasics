@@ -1,0 +1,75 @@
+﻿@page "/blazorjs"
+@inject IJSRuntime _JSRuntime
+<h3>Blazorjs</h3>
+
+
+<p>Well Blazor cannot do eveything and thats why we need some javaScript packages for some tasks like toastr notif, stripe payment, sweet alerts, etc.</p>
+<p>This component will show us how to do so!</p>
+
+<button class="btn btn-secondary" @onclick="TestConfirmBox">Test Confirm Button</button>
+
+<div>
+    @if (ConfirmResult)
+    {
+        <p>Confirmed!!!</p>
+    }
+    else
+    {
+        <p>Pending Confirmation!</p>
+    }
+</div>
+
+<div class="row">
+    <button class="btn btn-success m-2" style="width:200px" @onclick="ToastrSuccess">Toastr Success</button>
+    <button class="btn btn-warning m-2" style="width:200px" @onclick="ToastrWarning">Toastr Warning</button>
+    <button class="btn btn-danger m-2" style="width:200px" @onclick="ToastrFailure">Toastr Failure</button>
+</div>
+
+<div class="row">
+    <button class="btn btn-success m-2" style="width:200px" @onclick="SweetalertSuccess">Sweetalert Success</button>
+    <button class="btn btn-warning m-2" style="width:200px" @onclick="SweetalertWarning">Sweetalert Warning</button>
+    <button class="btn btn-danger m-2" style="width:200px" @onclick="SweetalertFailure">Sweetalert Failure</button>
+</div>
+
+
+@code {
+    private string ConfirmMessage = "Are you sure you want to click this button?";
+    private bool ConfirmResult { get; set; }
+    private async Task TestConfirmBox()
+    {
+        ConfirmResult = await _JSRuntime.InvokeAsync<bool>("confirm", ConfirmMessage);
+    }
+
+    private async Task ToastrSuccess()
+    {
+        //await _JSRuntime.InvokeVoidAsync("showToastr", "success", "Success Notification");
+        await _JSRuntime.ToastrSuccess("Success Notification");
+    }
+
+    private async Task ToastrWarning()
+    {
+        //await _JSRuntime.InvokeVoidAsync("showToastr", "warning", "Warning Notification");
+        await _JSRuntime.ToastrWarning("Warning Notification");
+    }
+
+    private async Task ToastrFailure()
+    {
+        //await _JSRuntime.InvokeVoidAsync("showToastr", "error", "Error Notification");
+        await _JSRuntime.ToastrError("Error Notification");
+    }
+
+    private async Task SweetalertSuccess()
+    {
+        await _JSRuntime.InvokeVoidAsync("ShowSwal", "success", "Success Notification");
+    }
+
+    private async Task SweetalertWarning()
+    {
+        await _JSRuntime.InvokeVoidAsync("ShowSwal", "warning", "Warning Notification");
+    }
+
+    private async Task SweetalertFailure()
+    {
+        await _JSRuntime.InvokeVoidAsync("ShowSwal", "error", "Error Notification");
+    }
+}

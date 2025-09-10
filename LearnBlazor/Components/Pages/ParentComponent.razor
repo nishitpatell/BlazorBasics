@@ -1,0 +1,27 @@
+﻿@page "/parentcomponent"
+
+<h3>ParentComponent</h3>
+
+<CascadingValue Value="@MessageForGrandChild" Name="Message">
+    <CascadingValue Value="@LuckyNumber" Name="LuckyNumber">
+        <_ChildComponent @ref="childComp" OnButtonClick="ShowMessage" Title="This is parent passed param">something between the ChildComponent Tag used in parent</_ChildComponent>
+        <p>@messageText</p>
+    </CascadingValue>
+</CascadingValue>
+
+<div class="row">
+    <button class="btn btn-success" @onclick="() => childComp.ToastrSuccess()">Show ToastrNotif</button>
+</div>
+
+
+@code {
+    private _ChildComponent childComp;
+    public string messageText = "";
+    private int LuckyNumber = 23;
+    private string MessageForGrandChild = "This message is passed from parent to grandchild";
+
+    private void ShowMessage()
+    {
+        messageText = "button inside child was clicked but the message is from the function defined in parent. By using this method, we do not need local method in child component to use the method in parent";
+    }
+}
